@@ -2,10 +2,10 @@
     --tinta: #1d1914;
     --papel: #f5f1e9;
     --papel-2: #fffaf3;
-    --verde: #1c332b;
-    --verde-suave: #2d4f43;
-    --caldera: #d85a2a;
-    --oro: #b8893d;
+    --verde: #513b6b;
+    --verde-suave: #6b527c;
+    --caldera: #570101;
+    --oro: #7a7977;
     --linea: #e3d5c2;
     --sombra: 0 18px 40px rgba(36, 28, 20, 0.08);
 }
@@ -197,6 +197,13 @@ a.producto:hover {
 }
 
 .pie strong { color: var(--tinta); font-weight: 600; }
+
+.err {
+    margin: 0.25rem 0 0.6rem;
+    color: var(--error);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
 
 @media (max-width: 800px) {
     .barra { align-items: flex-start; flex-direction: column; }
