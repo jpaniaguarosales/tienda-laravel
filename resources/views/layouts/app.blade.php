@@ -35,11 +35,3 @@
 
 </html>
 
-<!-- /*
-
-Qúe es yield?
-es como crear variables -> huecos rellenables
-cafeteriaes por defecto
-Marca los huecos
-
-*/ -->
