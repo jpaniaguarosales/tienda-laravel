@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Classes\Tarifas;
 use App\Models\Tarifa;
+use App\Models\Color;
 
 class TarifasController extends Controller
 {
@@ -12,7 +13,7 @@ class TarifasController extends Controller
     {
         return view('tarifas.index', [
             'tarifas' => Tarifa::orderBy('id')->get(),
-            'colores' => Tarifas::colores(),
+            'colors' => Color::all(),
         ]);
     }
 }
