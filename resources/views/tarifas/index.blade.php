@@ -14,15 +14,18 @@
 
     @endforeach
 </ul>
-<p>Colores disponibles:</p>
+
 <br>
-<ul>
+<table border=1>
+    <tr>
+        <th>Colores disponibles</th>
+    </tr>
     @foreach ($colors as $c)
-    <li> {{ $c->color }}</li>
+    <tr>
+        <td>{{ $c->color }}</td>
+    </tr>
     @endforeach
-</ul>
+</table>
 <p>El color no cambia el precio</p>
 
 @endsection
-
-
