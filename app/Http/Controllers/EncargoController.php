@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Classes\Tarifas;
 use Illuminate\Http\Request;
+use App\Models\Tarifa;
 
 
 class EncargoController extends Controller
@@ -38,10 +39,10 @@ class EncargoController extends Controller
             return redirect()->route('encargo.create');
         }
 
-        $tarifas = Tarifas::lista();
+        $tarifas = Tarifa::all();
         $precio = $tarifas[$encargo['talla']];
 
-        $encargo['base'] = $precio * $encargo['cantidad'];
+        //$encargo['base'] = $precio * $encargo['cantidad'];
 
         return view('encargo.ok', [
             'encargo' => $encargo
