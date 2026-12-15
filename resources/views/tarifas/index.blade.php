@@ -1,20 +1,27 @@
 {{-- resources/views/tarifas/index.blade.php --}}
 
-@extends('layouts.app');
+@extends('layouts.app')
 
-@section('titulo', 'Tarifas');
+@section('titulo', 'Tarifas')
 
 @section('contenido')
 <h2>Tarifas</h2>
 <ul>
-    @foreach ($tarifas as $talla => $precio)
+    @foreach ($tarifas as $t)
     <li>
-        {{ $talla }} - {{ number_format($precio, 2, ",", "") }} €
+        {{ $t->nombre }} - {{ number_format($t->precio, 2, ",", "") }} €
     </li>
 
     @endforeach
 </ul>
-<p>Colores disponibles: {{ implode(', ', $colores) }}. El color no cambia el precio</p>
+<p>Colores disponibles:</p>
+<br>
+<ul>
+    @foreach ($colors as $c)
+    <li> {{ $c->color }}</li>
+    @endforeach
+</ul>
+<p>El color no cambia el precio</p>
 
 @endsection
 
