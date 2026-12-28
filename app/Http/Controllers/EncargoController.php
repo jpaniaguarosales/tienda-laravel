@@ -18,8 +18,8 @@ class EncargoController extends Controller
     public function store(Request $request)
     {
         $datos = $request->validate([
-            'talla' => ['required', 'in:S,M,L,XL'],
-            'color' => ['required', 'in:azul,verde,negro'],
+            'nombre' => ['required', 'in:S,M,L,XL'],
+            'color' => ['required'],
             'cantidad' => ['required', 'integer', 'min:1', 'max:4'],
         ]);
 
@@ -34,7 +34,7 @@ class EncargoController extends Controller
 
         $encargo = session('encargo');
 
-        $fila = Tarifa::where('talla', $encargo['talla'])->first();
+        $fila = Tarifa::where('nombre', $encargo['nombre'])->first();
         if (!$fila) {
             return redirect()->route('encargo.crear');
         }
