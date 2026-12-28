@@ -26,7 +26,7 @@ class TarifasController extends Controller
     public function store(Request $request)
     {
         $datos = $request->validate([
-            'talla' => ['required', 'string', 'max:2', 'unique:tarifas,talla'],
+            'nombre' => ['required', 'string', 'max:2', 'unique:tarifas,talla'],
             'precio' => ['required', 'numeric', 'gt:0'],
         ]);
 
@@ -45,7 +45,7 @@ class TarifasController extends Controller
     public function update(Request $request, Tarifa $tarifa)
     {
         $datos = $request->validate([
-            'talla' => [
+            'nombre' => [
                 'required',
                 'string',
                 'max:2',
