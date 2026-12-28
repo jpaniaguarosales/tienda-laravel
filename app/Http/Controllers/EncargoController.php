@@ -34,18 +34,16 @@ class EncargoController extends Controller
 
         $encargo = session('encargo');
 
-        // Si se entra a /encargo/ok siin encargo o tras cerrar el navegador, vuelve al formulario
-        if (empty($encargo)) {
-            return redirect()->route('encargo.create');
+        $fila = Tarifa::where('talla', $encargo['talla'])->first();
+        if (!$fila) {
+            return redirect()->route('encargo.crear');
         }
 
-        $tarifas = Tarifa::all();
-        $precio = $tarifas[$encargo['talla']];
-
-        //$encargo['base'] = $precio * $encargo['cantidad'];
+        $encargo['precio'] = $fila->precio;
+        $encargo['base'] = $fila->precio * $encargo['cantidad'];
 
         return view('encargo.ok', [
-            'encargo' => $encargo
+            'encargo' => $encargo,
         ]);
     }
 }
